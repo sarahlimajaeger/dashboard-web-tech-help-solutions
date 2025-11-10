@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Suporte Técnico TechHelp</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+    
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        <h1>Dashboard - Suporte Técnico TechHelp Solutions</h1>
+
+        <div class="dashboard-container">
+
+            <div class="dashboard-card card-chamados card-span-1">
+                <div>
+                    <h3>TOTAL DE CHAMADOS</h3>
+                    <div class="chamados-container">
+                        <div class="status-card open">
+                            <div class="status-title">Não Concluídos</div>
+                            <div class="status-number" id="chamados-nao-concluidos">...</div>
+                        </div>
+                        <div class="status-card closed">
+                            <div class="status-title">Concluídos</div>
+                            <div class="status-number" id="chamados-concluidos">...</div>
+                        </div>
+                    </div>
+                    <p class="insight" id="insight-chamados">Carregando dados...</p>
+                </div>
+            </div>
+            
+            <div class="dashboard-card card-tmr card-span-1">
+                <div>
+                    <h3>TEMPO MÉDIO DE RESOLUÇÃO (TMR)</h3>
+                    
+                    <div class="tmr-block" id="tmr-minutos-block">
+                        <div class="tmr-value" id="tmr-valor-minutos">...</div>
+                        <div class="tmr-unit">Minutos</div>
+                    </div>
+                    
+                    <br> 
+
+                    <div class="tmr-block">
+                        <div class="tmr-value" id="tmr-valor-horas">...</div>
+                        <div class="tmr-unit">Horas</div>
+                    </div>
+                    
+                    <p class="insight" id="insight-tmr">Carregando dados...</p>
+                </div>
+            </div>
+
+            <div class="dashboard-card card-tabela">
+                <h3>SATISFAÇÃO x STATUS</h3>
+                <table id="tabela-satisfacao-cruzada"> <thead>
+                        <tr>
+                            <th>Satisfação</th>
+                            <th>Concluídos</th>
+                            <th>Não Concluídos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="label-satisfacao">Bom</td>
+                            <td id="cell-concluido-bom">...</td>
+                            <td id="cell-nao-concluido-bom">...</td>
+                        </tr>
+                        <tr>
+                            <td class="label-satisfacao">Médio</td>
+                            <td id="cell-concluido-medio">...</td>
+                            <td id="cell-nao-concluido-medio">...</td>
+                        </tr>
+                        <tr>
+                            <td class="label-satisfacao">Regular</td>
+                            <td id="cell-concluido-regular">...</td>
+                            <td id="cell-nao-concluido-regular">...</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="insight" id="insight-tabela">Carregando dados...</p>
+            </div>
+            
+            <div class="dashboard-card card-chart">
+                <h3>CHAMADOS POR MOTIVO (TOP 5)</h3>
+                <div class="chart-container-pie">
+                    <canvas id="categoriaChart"></canvas>
+                </div>
+                <p class="insight" id="insight-categoria">Carregando dados...</p>
+            </div>
+
+            <div class="dashboard-card card-chart">
+                <h3>CHAMADOS POR AGENTE (TOP 10)</h3>
+                <div class="chart-container-bar">
+                    <canvas id="tecnicoChart"></canvas>
+                </div>
+                <p class="insight" id="insight-tecnico">Carregando dados...</p>
+            </div>
+
+            <div class="dashboard-card card-chart">
+                <h3>SATISFAÇÃO GERAL</h3>
+                <div class="chart-container-pie"> 
+                    <canvas id="satisfacaoChart"></canvas>
+                </div>
+                <p class="insight" id="insight-satisfacao">Carregando dados...</p>
+            </div>
+
+            </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

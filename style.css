@@ -1,0 +1,230 @@
+/* --- Reset Básico e Fontes --- */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #e6f0f7;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+h1 {
+    text-align: center;
+    color: #005f73;
+    font-weight: 600;
+    margin-bottom: 25px;
+    font-size: 2rem;
+}
+
+/* --- Container Principal do Dashboard --- */
+.dashboard-wrapper {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+.dashboard-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 20px;
+}
+
+/* --- Estilo Padrão dos Cards --- */
+.dashboard-card {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.07);
+}
+
+.dashboard-card h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1rem;
+    color: #555;
+    font-weight: 600;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+/* --- Card 1: Chamados --- */
+.chamados-container {
+    display: flex;
+    gap: 15px;
+}
+.status-card {
+    flex: 1;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+.status-card .status-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+.status-card .status-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+.status-card.open {
+    background-color: #fff4e6;
+    color: #cc5c00;
+}
+.status-card.open .status-title { color: #ff6d00; }
+.status-card.closed {
+    background-color: #e6f7eb;
+    color: #1e663c;
+}
+.status-card.closed .status-title { color: #28a745; }
+
+
+/* --- CARD 2: TMR --- */
+.card-tmr {
+    text-align: center; 
+}
+.card-tmr h3 {
+    margin-bottom: 25px;
+}
+.tmr-block {
+    text-align: center;
+}
+#tmr-minutos-block {
+    margin-bottom: 10px;
+}
+.tmr-value {
+    font-size: 2.4rem; 
+    font-weight: 700;
+    color: #005f73;
+    line-height: 1.1;
+}
+.tmr-unit {
+    font-size: 1.0rem; 
+    color: #555;
+    margin-top: 5px;
+    text-transform: uppercase;
+}
+/* --- FIM DO TMR --- */
+
+
+/* --- Cards de Gráfico --- */
+.chart-container-pie {
+    position: relative;
+    width: 100%;
+    height: 280px; /* Altura Fixa */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.chart-container-bar {
+    position: relative;
+    width: 100%;
+    height: 280px; 
+}
+canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* --- Card 5: Tabela (AGORA É A MATRIZ) --- */
+.card-span-2 {
+    grid-column: span 2;
+}
+.card-tabela {
+    overflow-x: auto;
+}
+
+/* **** ESTILOS DA TABELA ALTERADOS **** */
+#tabela-satisfacao-cruzada {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: -10px;
+    font-size: 0.9rem; /* Tamanho da fonte da tabela */
+}
+#tabela-satisfacao-cruzada th,
+#tabela-satisfacao-cruzada td {
+    padding: 12px 10px;
+    text-align: center; /* Centraliza tudo por padrão */
+    border-bottom: 1px solid #eee;
+}
+#tabela-satisfacao-cruzada th {
+    background-color: #f8f9fa;
+    color: #333;
+    font-weight: 600;
+}
+/* Alinha a primeira coluna (labels) à esquerda */
+#tabela-satisfacao-cruzada td.label-satisfacao {
+    text-align: left;
+    font-weight: 500;
+    color: #333;
+}
+#tabela-satisfacao-cruzada tbody tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+#tabela-satisfacao-cruzada tbody tr:hover {
+    background-color: #f1f1f1;
+}
+/* **** FIM DAS ALTERAÇÕES DE ESTILO **** */
+
+/* --- Desafio Extra: Insights --- */
+.insight {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: #555;
+    margin-top: 20px;
+    margin-bottom: 0;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+    text-align: center; /* Centraliza o insight */
+}
+
+/* --- Responsividade --- */
+@media (max-width: 1200px) {
+    .dashboard-container {
+        grid-template-columns: repeat(2, 1fr); 
+    }
+    .card-span-2 {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 768px) {
+    body { padding: 10px; }
+    h1 { font-size: 1.5rem; }
+    .dashboard-container {
+        grid-template-columns: 1fr; 
+    }
+    .card-span-2 {
+        grid-column: span 1;
+    }
+}
+
+/* --- REGRAS PARA REDUZIR FONTES E ALTURA (SEM MEXER NO PADDING) --- */
+h1 {
+    font-size: 1.6rem;
+}
+.dashboard-card h3 {
+    font-size: 0.9rem;
+}
+.status-card .status-title {
+    font-size: 0.85rem;
+}
+.status-card .status-number {
+    font-size: 2.1rem;
+}
+.tmr-value {
+    font-size: 2.4rem; 
+    text-align: center; 
+}
+.tmr-unit {
+    font-size: 1.0rem; 
+    text-align: center;
+}
+/* Tabela já estilizada acima */
+.insight {
+    font-size: 0.8rem;
+}
